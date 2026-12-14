@@ -1,0 +1,57 @@
+name: Deploy to production
+
+# Push to main -> the self-hosted runner on the production host updates the checkout,
+# builds the image (next build type-checks and compiles: a failing build stops here and the
+# live site is untouched), swaps the container and health-checks it, rolling back on failure.
+# No actions/checkout: it works on the real deployment tree.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # redeploy by hand from the Actions tab
+
+concurrency:
+  group: deploy-phytolink-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, phytolink-website]
+    timeout-minutes: 20
+    env:
+      REPO: /home/claude/phytolink-website
+      NAME: phytolink-website
+      # Same flags as the container nginx proxies to (127.0.0.1:3000).
+      RUN_FLAGS: --network tb-network -p 3000:3000 --restart unless-stopped
+    steps:
+      - name: Update the code on the server
+        run: sudo -u claude -H sh -c "cd $REPO && git fetch -q origin main && git merge --ff-only -q origin/main && git log -1 --oneline"
+
+      - name: Keep the running version to go back to
+        run: |
+          RUNNING=$(docker inspect -f '{{.Image}}' $NAME 2>/dev/null || true)
+          if [ -n "$RUNNING" ]; then docker tag "$RUNNING" $NAME:previous; else echo "No running container (first deploy)."; fi
+
+      - name: Build the image (the build is the test)
+        working-directory: /home/claude/phytolink-website
+        run: docker build -q -t $NAME:candidate .
+
+      - name: Start it and check it answers
+        run: |
+          start() { docker rm -f $NAME >/dev/null 2>&1 || true; docker run -d --name $NAME $RUN_FLAGS $NAME:latest >/dev/null; }
+          docker tag $NAME:candidate $NAME:latest
+          start
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3000/ && curl -fsS -o /dev/null http://127.0.0.1:3000/chatbranch; then
+              echo "OK: $NAME healthy"; docker logs --tail 10 $NAME
+              docker image prune -f >/dev/null   # drop the untagged old builds
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Health check failed"; docker logs --tail 50 $NAME
+          if docker image inspect $NAME:previous >/dev/null 2>&1; then
+            docker tag $NAME:previous $NAME:latest
+            start
+            for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3000/ && echo "Rolled back to the previous version." && break; sleep 2; done
+          fi
+          exit 1

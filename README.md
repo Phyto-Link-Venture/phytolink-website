@@ -4,8 +4,14 @@ The public site at **https://phytolink-venture.com**. Next.js (App Router) +
 React 19 + Tailwind, built with `output: 'standalone'` so it ships as a single
 container.
 
-Pages: home, `/chatbranch` (+ `/chatbranch/updates`), `/iot-system`, `/tools`
-(+ `/tools/[slug]`), `/contact`, `/signup`, `/privacy`, `/terms`.
+Pages: home, `/chatbranch` (+ `/chatbranch/updates`), `/tumpanglah`, `/iot-system`,
+`/contact`, `/signup`, `/privacy`, `/terms`. The old free-tools pages (`/tools/*`) were
+retired in Dec 2026 and redirect to the home page.
+
+Product videos live in `public/videos/<product>/` (an `.mp4` plus a `.jpg`/`.webp`
+poster) and are listed in `src/components/chatbranch/VideoShowcase.tsx` and
+`src/data/tumpanglah-videos.ts`; `src/components/ProductVideos.tsx` renders them and
+skips any file that is missing. Product mascots are in `public/brand/`.
 
 ## Getting started
 

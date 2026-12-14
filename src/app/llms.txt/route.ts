@@ -1,4 +1,4 @@
-import { CHATBRANCH_APP_URL, ORG, SITE_URL, TOOLS } from "@/lib/site";
+import { CHATBRANCH_APP_URL, ORG, SITE_URL, TUMPANGLAH_APP_URL } from "@/lib/site";
 import { getUpdates } from "@/data/chatbranch-updates";
 import { CHATBRANCH_FAQS } from "@/data/chatbranch-faqs";
 
@@ -10,7 +10,7 @@ export function GET() {
   const updates = getUpdates().slice(0, 8);
   const body = `# ${ORG.name}
 
-> ${ORG.name} is a Malaysian software company (SSM ${ORG.legalId}, Klang, Selangor) that builds ChatBranch, a multi-channel customer conversation platform with an AI that answers customers, plus an IoT monitoring system and free online tools.
+> ${ORG.name} is a Malaysian software company (SSM ${ORG.legalId}, Klang, Selangor) that builds two products: ChatBranch, a multi-channel customer conversation platform with an AI that answers customers, and Tumpanglah, a ride-sharing app where people going the same way share a car and split the cost of the trip. An IoT monitoring system for farms is coming.
 
 ## ChatBranch
 
@@ -48,13 +48,25 @@ ${CHATBRANCH_FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
 ${updates.map((u) => `- ${u.date}: ${u.title}. ${u.summary}`).join("\n")}
 
-## Free tools
+## Tumpanglah
 
-${Object.entries(TOOLS).map(([slug, t]) => `- [${t.name}](${SITE_URL}/tools/${slug}): ${t.description}`).join("\n")}
+Tumpanglah matches people going the same way in Peninsular Malaysia. A driver already making a trip posts it; riders book a seat and share the trip's running costs.
+
+Key facts:
+- Cost sharing, not e-hailing: each price is a rider's share of fuel, tolls and wear for their part of the trip, and the app refuses any price above that cap. Drivers can lower it, never raise it.
+- Riders see trips on the same route or passing on the way, with the car, seats left and boot space; they can add bags.
+- Safety on every booking: SOS button (dials 999, saves location, car and both people's details), share-my-trip link, live location around the trip, and a booking record both sides can open.
+- Riders pay the driver directly in cash or by DuitNow; no service fee during the launch.
+- Saved routes and regular rides send alerts by phone and email when a matching trip is posted; drivers can repeat trips and post return trips in one tap.
+- English, Bahasa Melayu and Simplified Chinese. Web app: works in a phone browser and can be added to the Home Screen.
+- Sending parcels with a driver is planned but not available yet.
+
+- [Tumpanglah product page](${SITE_URL}/tumpanglah): how it works, safety, questions
+- [Tumpanglah app](${TUMPANGLAH_APP_URL}): find or offer a ride
 
 ## Other
 
-- [IoT System](${SITE_URL}/iot-system): ThingsBoard-based device monitoring, dashboards, alerts, REST API and MQTT (coming soon)
+- [IoT System](${SITE_URL}/iot-system): ThingsBoard-based device monitoring for farms and businesses, dashboards, alerts, REST API and MQTT (coming soon)
 
 ## Contact
 

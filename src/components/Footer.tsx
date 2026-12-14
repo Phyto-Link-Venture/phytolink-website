@@ -13,8 +13,9 @@ export default function Footer() {
               <h3 className="text-2xl font-bold text-white">Phyto Link Venture</h3>
             </div>
             <p className="text-gray-400 mb-4">
-              Empowering Malaysian businesses with modern software.
-              ChatBranch brings every customer conversation — WhatsApp, email, social and calls — into one inbox with an AI that answers for you.
+              Apps built in Malaysia, for Malaysians. ChatBranch puts every customer conversation
+              into one inbox with an AI that answers for you. Tumpanglah lets people going the
+              same way share a car and split the cost of the trip.
             </p>
             <p className="text-gray-400">
               📧 phytolinkventure@gmail.com
@@ -38,10 +39,10 @@ export default function Footer() {
                 <Link href="/chatbranch/updates" className="hover:text-green-400 transition">What&apos;s New</Link>
               </li>
               <li>
-                <Link href="/iot-system" className="hover:text-green-400 transition">IoT System</Link>
+                <Link href="/tumpanglah" className="hover:text-green-400 transition">Tumpanglah</Link>
               </li>
               <li>
-                <Link href="/tools" className="hover:text-green-400 transition">Tools</Link>
+                <Link href="/iot-system" className="hover:text-green-400 transition">IoT System</Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-green-400 transition">Contact</Link>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import VideoShowcase from "@/components/chatbranch/VideoShowcase";
 import UpdateCard from "@/components/chatbranch/UpdateCard";
@@ -211,6 +212,14 @@ export default function ChatBranchPage() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-indigo-600 to-purple-800 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Image
+            src="/brand/chatbranch.png"
+            alt="ChatBranch mascot: a tree whose leaves are chat bubbles"
+            width={128}
+            height={128}
+            priority
+            className="mx-auto mb-6 w-24 h-24 md:w-32 md:h-32 rounded-3xl bg-white shadow-2xl ring-8 ring-white/10"
+          />
           <div className="inline-block bg-white/20 px-4 py-2 rounded-full text-sm font-semibold mb-4">
             💬 ChatBranch — Multi-Channel Conversation Platform
           </div>

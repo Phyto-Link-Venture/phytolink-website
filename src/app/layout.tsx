@@ -3,14 +3,14 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ORG, SITE_URL, CHATBRANCH_APP_URL, jsonLd } from "@/lib/site";
+import { ORG, SITE_URL, CHATBRANCH_APP_URL, TUMPANGLAH_APP_URL, jsonLd } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://phytolink-venture.com"),
-  title: "Phyto Link Venture - Business Solutions",
-  description: "Business software built in Malaysia: ChatBranch, the multi-channel inbox with an AI that answers your customers on WhatsApp, email and social, plus IoT monitoring.",
+  title: "Phyto Link Venture: ChatBranch and Tumpanglah, apps built in Malaysia",
+  description: "Apps built in Malaysia: ChatBranch, the multi-channel inbox with an AI that answers your customers on WhatsApp, email and social, and Tumpanglah, where people going the same way share a ride and split the cost.",
   openGraph: {
     siteName: "Phyto Link Venture",
     locale: "en_MY",
@@ -41,8 +41,11 @@ const orgLd = {
         url: ORG.whatsapp,
         availableLanguage: ["English", "Malay", "Chinese"],
       },
-      makesOffer: { "@type": "Offer", itemOffered: { "@id": `${SITE_URL}/chatbranch#software` } },
-      sameAs: [CHATBRANCH_APP_URL],
+      makesOffer: [
+        { "@type": "Offer", itemOffered: { "@id": `${SITE_URL}/chatbranch#software` } },
+        { "@type": "Offer", itemOffered: { "@id": `${SITE_URL}/tumpanglah#app` } },
+      ],
+      sameAs: [CHATBRANCH_APP_URL, TUMPANGLAH_APP_URL],
     },
     {
       "@type": "WebSite",

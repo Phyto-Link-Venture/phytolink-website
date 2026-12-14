@@ -8,7 +8,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="bg-white shadow-lg fixed w-full z-50">
+    <nav className="bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm fixed w-full z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
@@ -27,11 +27,11 @@ export default function Navbar() {
             <Link href="/chatbranch" className="text-gray-700 hover:text-green-600 transition">
               ChatBranch
             </Link>
+            <Link href="/tumpanglah" className="text-gray-700 hover:text-green-600 transition">
+              Tumpanglah
+            </Link>
             <Link href="/iot-system" className="text-gray-700 hover:text-green-600 transition">
               IoT System
-            </Link>
-            <Link href="/tools" className="text-gray-700 hover:text-green-600 transition">
-              Tools
             </Link>
             <Link href="/contact" className="text-gray-700 hover:text-green-600 transition">
               Contact
@@ -70,8 +70,8 @@ export default function Navbar() {
           <div className="px-4 pt-2 pb-4 space-y-2" onClick={() => setIsOpen(false)}>
             <Link href="/" className="block py-2 text-gray-700 hover:text-green-600">Home</Link>
             <Link href="/chatbranch" className="block py-2 text-gray-700 hover:text-green-600">ChatBranch</Link>
+            <Link href="/tumpanglah" className="block py-2 text-gray-700 hover:text-green-600">Tumpanglah</Link>
             <Link href="/iot-system" className="block py-2 text-gray-700 hover:text-green-600">IoT System</Link>
-            <Link href="/tools" className="block py-2 text-gray-700 hover:text-green-600">Tools</Link>
             <Link href="/contact" className="block py-2 text-gray-700 hover:text-green-600">Contact</Link>
             <Link href="/signup" className="block py-2 bg-green-600 text-white text-center rounded-lg">
               Get Started

@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
       { source: "/invoice-system", destination: "/", permanent: true },
       { source: "/ai-automation", destination: "/chatbranch", permanent: true },
       { source: "/pricing", destination: "/contact", permanent: true },
+      // The free tools section was retired in Dec 2026; old links land on the home page.
+      { source: "/tools", destination: "/", permanent: true },
+      { source: "/tools/:slug*", destination: "/", permanent: true },
     ];
   },
 };

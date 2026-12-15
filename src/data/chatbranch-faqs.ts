@@ -34,6 +34,6 @@ export const CHATBRANCH_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much does ChatBranch cost?",
-    a: "ChatBranch starts from RM100 per month. The final price depends on the channels you connect, the size of your team and how much AI usage you need, and setup of your channels and AI is done for you. Meta's own WhatsApp message fees, where they apply, are billed separately. Book a free 15-minute demo or WhatsApp us at +60 11-3319 9692 for an exact quote.",
+    a: "ChatBranch has three monthly plans: Starter at RM78 (1 channel, 280 AI replies a month, 2 staff logins), Growth at RM338 (3 channels, 1,500 AI replies, 5 staff logins, API and MCP access) and Pro at RM1,088 (10 channels, 4,500 AI replies, 10 staff logins and everything included). Setup of your channels and AI is done for you. Meta's own WhatsApp message fees, where they apply, are billed separately. Book a free 15-minute demo or WhatsApp us at +60 11-3319 9692 for an exact quote.",
   },
 ];

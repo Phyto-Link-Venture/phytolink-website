@@ -147,6 +147,27 @@ const industries = [
   },
 ];
 
+const plans = [
+  {
+    name: "Starter",
+    price: "RM78",
+    featured: false,
+    items: ["1 channel", "280 AI replies a month", "2 staff logins", "AI that knows your business", "Set up for you"],
+  },
+  {
+    name: "Growth",
+    price: "RM338",
+    featured: true,
+    items: ["3 channels", "1,500 AI replies a month", "5 staff logins", "Bookings and journeys", "API and MCP access to your other apps"],
+  },
+  {
+    name: "Pro",
+    price: "RM1,088",
+    featured: false,
+    items: ["10 channels", "4,500 AI replies a month", "10 staff logins", "API and MCP access", "Everything included: AI voice calls, branches and more"],
+  },
+];
+
 const faqs = CHATBRANCH_FAQS;
 
 export default function ChatBranchPage() {
@@ -248,7 +269,7 @@ export default function ChatBranchPage() {
             </a>
           </div>
           <p className="mt-4 text-purple-200 text-sm">
-            From RM100/month • Free 15-minute demo • Set up for you •{" "}
+            From RM78/month • Free 15-minute demo • Set up for you •{" "}
             <Link href="/chatbranch/updates" className="underline hover:text-white">
               See what&apos;s new
             </Link>
@@ -499,6 +520,47 @@ export default function ChatBranchPage() {
               <UpdateCard key={u.slug} update={u} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Pricing — keep in step with the plans in ChatBranch billing and with chatbranch-faqs.ts / llms.txt */}
+      <section id="pricing" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Plans and Pricing</h2>
+            <p className="text-lg text-gray-600">
+              Monthly plans, set up for you. Meta&apos;s own WhatsApp message fees are billed separately where they apply.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {plans.map((p) => (
+              <div
+                key={p.name}
+                className={`bg-gray-50 rounded-2xl p-8 border ${p.featured ? "border-purple-600 shadow-lg" : "border-gray-200"}`}
+              >
+                <h3 className="text-xl font-bold text-gray-900">{p.name}</h3>
+                <p className="mt-3 mb-6">
+                  <span className="text-4xl font-bold text-gray-900">{p.price}</span>
+                  <span className="text-gray-500"> /month</span>
+                </p>
+                <ul className="space-y-2 text-gray-700">
+                  {p.items.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="text-purple-600" aria-hidden="true">✓</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-gray-600 mt-8">
+            Need more channels or replies?{" "}
+            <Link href="/contact" className="text-purple-700 font-semibold underline">
+              Talk to us
+            </Link>{" "}
+            for a plan that fits.
+          </p>
         </div>
       </section>
 

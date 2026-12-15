@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage, { type LegalSection } from "@/components/legal/LegalPage";
 
-const EFFECTIVE_DATE = "10 November 2026";
+const EFFECTIVE_DATE = "15 December 2026";
 const EMAIL = "phytolinkventure@gmail.com";
 
 export const metadata: Metadata = {
@@ -235,9 +235,11 @@ const sections: LegalSection[] = [
           you turn on:
         </p>
         <ul>
-          <li><strong>Google Calendar</strong> — to read free/busy times and create, update or cancel booking events, so the AI and your team can offer and manage appointments.</li>
-          <li><strong>Google Contacts</strong> — to import contacts you choose into your ChatBranch contact book.</li>
-          <li><strong>Gmail, Google Drive and Google Sheets</strong> — only if you connect them, to send or read the messages and files you choose, or to read and write the sheets you select for your automations.</li>
+          <li><strong>Google Calendar</strong> (<code>calendar.events</code>, <code>calendar.readonly</code>) — to read free/busy times and the calendars you pick, and to create, update or cancel booking events, so the AI and your team can offer and manage appointments.</li>
+          <li><strong>Gmail</strong> (<code>gmail.send</code>) — to <strong>send</strong> email from your mailbox when you or your automations choose to. ChatBranch cannot read, search, delete or change the email in your Gmail account; it asks only for permission to send.</li>
+          <li><strong>Google Sheets</strong> (<code>spreadsheets</code>) — to add rows to the spreadsheets you select for your automations.</li>
+          <li><strong>Google Contacts</strong> (<code>contacts.readonly</code>) — to import contacts you choose into your ChatBranch contact book. ChatBranch never changes your Google contacts.</li>
+          <li><strong>Google Drive</strong> (<code>drive.file</code>), only if you connect it — to save files to Drive and to open the files you pick. ChatBranch cannot see any other file in your Drive.</li>
           <li>Your basic profile (name and email address) to identify the connected account.</li>
         </ul>
         <p className="bg-green-50 border-l-4 border-green-500 p-4 text-gray-800">
@@ -257,9 +259,26 @@ const sections: LegalSection[] = [
           <li>We do not use Google Workspace API data to develop, improve or train generalised or non-personalised AI or machine-learning models.</li>
         </ul>
         <p>
-          You can disconnect Google at any time from ChatBranch (Settings → My connections) or at{" "}
-          <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. When you
-          disconnect, we delete the stored access tokens.
+          <strong>How long we keep Google data.</strong> We keep the access and refresh tokens for a Google
+          connection only while it is connected; they are deleted as soon as the connection is disconnected or
+          removed. We do not keep copies of your calendar, your Gmail or your spreadsheets: calendar free/busy
+          times and events are read from Google when they are needed and are not stored, and for an appointment
+          that ChatBranch books we keep only the booking itself and the Google event&apos;s ID and link. Emails
+          that ChatBranch sends through Gmail are kept in the business&apos;s ChatBranch conversation history,
+          like any other message it sends. Contacts you import from Google become part of your ChatBranch
+          contact book and are kept, like other Customer data, until the business deletes them, or for up to 90
+          days after its subscription ends (see <a href="#retention">Data retention</a>). Backups that may hold
+          this data are overwritten within 35 days.
+        </p>
+        <p>
+          <strong>How to have it deleted.</strong> A business can disconnect Google at any time in ChatBranch
+          (Settings → My connections for a personal connection, or Integrations for a shared one), or remove
+          ChatBranch at{" "}
+          <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>; the stored
+          tokens are deleted when it does. Imported contacts and booking records can be deleted in ChatBranch at
+          any time. To have every piece of data that came from Google deleted, email{" "}
+          <Mail subject="Delete Google data" /> from the account owner&apos;s address and we will delete it
+          within 30 days and confirm by email (see <a href="#data-deletion">How to delete your data</a>).
         </p>
       </>
     ),

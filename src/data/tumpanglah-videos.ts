@@ -5,28 +5,28 @@ export const TUMPANGLAH_VIDEO_DIR = "/videos/tumpanglah";
 
 export const tumpanglahVideos: ProductVideo[] = [
   {
-    file: "01-cny-ipoh-en-zh.mp4",
+    file: "01-cny-ipoh-en-zh-vo.mp4",
     poster: "01-cny-ipoh-en-zh.jpg",
     title: "Home for CNY",
     caption: "KL to Ipoh, sharing the cost of the drive. English and 中文.",
     orientation: "portrait",
   },
   {
-    file: "02-raya-kotabharu-bm.mp4",
+    file: "02-raya-kotabharu-bm-vo.mp4",
     poster: "02-raya-kotabharu-bm.jpg",
     title: "Balik kampung for Raya",
     caption: "KL to Kota Bharu, and an alert when a ride turns up. Bahasa Melayu.",
     orientation: "portrait",
   },
   {
-    file: "03-driver-empty-seats-en.mp4",
+    file: "03-driver-empty-seats-en-vo.mp4",
     poster: "03-driver-empty-seats-en.jpg",
     title: "Driving with empty seats?",
     caption: "Post your trip and get a fair, capped cost share.",
     orientation: "portrait",
   },
   {
-    file: "04-safety-bm-en.mp4",
+    file: "04-safety-bm-en-vo.mp4",
     poster: "04-safety-bm-en.jpg",
     title: "Ride with peace of mind",
     caption: "SOS, share my trip and a booking record for both sides.",

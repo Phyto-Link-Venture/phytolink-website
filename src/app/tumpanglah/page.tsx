@@ -265,7 +265,7 @@ export default function TumpanglahPage() {
         dir={TUMPANGLAH_VIDEO_DIR}
         videos={tumpanglahVideos}
         title="Watch Tumpanglah"
-        subtitle="Short clips made from the app's own screens."
+        subtitle="Short clips made from the app's own screens, with voiceover in English, Bahasa Melayu and 中文."
         note="The clips show sample trips from the app's demo data."
       />
 

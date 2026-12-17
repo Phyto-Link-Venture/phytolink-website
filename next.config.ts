@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
       // The free tools section was retired in Dec 2026; old links land on the home page.
       { source: "/tools", destination: "/", permanent: true },
       { source: "/tools/:slug*", destination: "/", permanent: true },
+      // Sign-up happens in ChatBranch itself (self-serve: account, plan, card payment).
+      // The query (?plan=growth) is passed through, so the plan picked here is kept.
+      { source: "/signup", destination: "https://chatbranch.phytolink-venture.com/signup", permanent: false },
     ];
   },
 };

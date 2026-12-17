@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ORG, SITE_URL, jsonLd } from "@/lib/site";
+import { CHATBRANCH_APP_URL, ORG, SITE_URL, jsonLd } from "@/lib/site";
 
 /**
  * Comparison page for "respond.io / SleekFlow alternative" searches and AI answers.
@@ -59,7 +59,7 @@ const chooseIf = [
   {
     name: "ChatBranch",
     points: [
-      "You are a Malaysian SME and want the setup done for you",
+      "You are a Malaysian SME and want to start today, priced in ringgit",
       "Customers write in BM, Chinese and English",
       "You sell on Shopee, Lazada or TikTok Shop as well as WhatsApp",
       "You have several outlets or run more than one company",
@@ -93,7 +93,7 @@ const faqs = [
   },
   {
     q: "How is ChatBranch priced compared with respond.io and SleekFlow?",
-    a: "respond.io and SleekFlow publish self-serve plans that charge by seats and monthly active contacts, with WhatsApp's own message fees on top. ChatBranch has three monthly plans with setup done for you: Starter RM78 (1 channel, 280 AI replies), Growth RM338 (3 channels, 1,500 AI replies, API and MCP) and Pro RM1,088 (10 channels, 4,500 AI replies, everything included). Always check each vendor's current pricing page.",
+    a: "respond.io and SleekFlow publish self-serve plans that charge by seats and monthly active contacts, with WhatsApp's own message fees on top. ChatBranch has three monthly plans you can buy online and cancel any time: Starter RM78 (1 channel, 280 AI replies), Growth RM338 (3 channels, 1,500 AI replies, API and MCP) and Pro RM1,088 (10 channels, 4,500 AI replies, everything included). Always check each vendor's current pricing page.",
   },
   {
     q: "Can I move from respond.io or SleekFlow to ChatBranch?",
@@ -220,9 +220,9 @@ export default function ComparePage() {
 
       <section className="py-16 bg-gradient-to-r from-indigo-600 to-purple-700 text-white text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-4">See ChatBranch with your own channels</h2>
+          <h2 className="text-3xl font-bold mb-4">Try ChatBranch with your own channels</h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-purple-50 transition">Book Free Demo</Link>
+            <a href={`${CHATBRANCH_APP_URL}/signup`} className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-purple-50 transition">Start Now</a>
             <a href={`${ORG.whatsapp}?text=Hi%2C%20I%27m%20comparing%20ChatBranch`} className="border-2 border-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-purple-700 transition">WhatsApp Us</a>
           </div>
         </div>

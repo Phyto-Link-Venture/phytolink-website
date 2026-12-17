@@ -8,6 +8,7 @@ import { SITE_URL, jsonLd } from "@/lib/site";
 import { CHATBRANCH_FAQS } from "@/data/chatbranch-faqs";
 
 const APP_URL = "https://chatbranch.phytolink-venture.com";
+const SIGNUP_URL = `${APP_URL}/signup`;
 const WHATSAPP_URL = "https://wa.me/601133199692?text=Hi%2C%20I%27m%20interested%20in%20ChatBranch";
 
 export const metadata: Metadata = {
@@ -152,18 +153,21 @@ const plans = [
     name: "Starter",
     price: "RM78",
     featured: false,
-    items: ["1 channel", "280 AI replies a month", "2 staff logins", "AI that knows your business", "Set up for you"],
+    slug: "starter",
+    items: ["1 channel", "280 AI replies a month", "2 staff logins", "AI that knows your business", "Cancel any time"],
   },
   {
     name: "Growth",
     price: "RM338",
     featured: true,
+    slug: "growth",
     items: ["3 channels", "1,500 AI replies a month", "5 staff logins", "Bookings and journeys", "API and MCP access to your other apps"],
   },
   {
     name: "Pro",
     price: "RM1,088",
     featured: false,
+    slug: "pro",
     items: ["10 channels", "4,500 AI replies a month", "10 staff logins", "API and MCP access", "Everything included: AI voice calls, branches and more"],
   },
 ];
@@ -188,16 +192,16 @@ export default function ChatBranchPage() {
     areaServed: "MY",
     offers: {
       "@type": "Offer",
-      price: "100",
+      price: "78",
       priceCurrency: "MYR",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: "100",
+        price: "78",
         priceCurrency: "MYR",
         unitText: "month",
-        description: "Starting price; depends on channels, team size and AI usage. Setup included.",
+        description: "Starter plan, paid monthly by card. Growth RM338 and Pro RM1,088 a month.",
       },
-      url: `${SITE_URL}/contact`,
+      url: SIGNUP_URL,
     },
     availableLanguage: ["English", "Malay", "Chinese"],
     featureList: [
@@ -253,23 +257,25 @@ export default function ChatBranchPage() {
             and an AI that knows your business, around the clock.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
+            <a
+              href={SIGNUP_URL}
               className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-purple-50 transition"
             >
-              Book Free Demo
-            </Link>
+              Start Now
+            </a>
             <a
-              href={APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#pricing"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-purple-700 transition"
             >
-              Open ChatBranch ↗
+              See Plans
             </a>
           </div>
           <p className="mt-4 text-purple-200 text-sm">
-            From RM78/month • Free 15-minute demo • Set up for you •{" "}
+            From RM78/month • Sign up and start in minutes • Pay by card, cancel any time •{" "}
+            <a href={APP_URL} className="underline hover:text-white">
+              Sign in
+            </a>{" "}
+            •{" "}
             <Link href="/chatbranch/updates" className="underline hover:text-white">
               See what&apos;s new
             </Link>
@@ -529,7 +535,7 @@ export default function ChatBranchPage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Plans and Pricing</h2>
             <p className="text-lg text-gray-600">
-              Monthly plans, set up for you. Meta&apos;s own WhatsApp message fees are billed separately where they apply.
+              Pick a plan, pay monthly by card and start straight away. Cancel any time. Meta&apos;s own WhatsApp message fees are billed separately where they apply.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -551,6 +557,16 @@ export default function ChatBranchPage() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href={`${SIGNUP_URL}?plan=${p.slug}`}
+                  className={`mt-8 block text-center px-6 py-3 rounded-lg font-semibold transition ${
+                    p.featured
+                      ? "bg-purple-600 text-white hover:bg-purple-700"
+                      : "border-2 border-purple-600 text-purple-700 hover:bg-purple-50"
+                  }`}
+                >
+                  Choose {p.name}
+                </a>
               </div>
             ))}
           </div>
@@ -577,22 +593,22 @@ export default function ChatBranchPage() {
             <div className="flex items-start gap-6">
               <div className="flex-shrink-0 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center text-xl font-bold">1</div>
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Book a Free Demo</h3>
-                <p className="text-gray-600">A 15-minute call where we show you how ChatBranch fits your business. No obligation.</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Create Your Account</h3>
+                <p className="text-gray-600">Enter your company name and email, then open the link we email you and choose a password. It takes two minutes.</p>
               </div>
             </div>
             <div className="flex items-start gap-6">
               <div className="flex-shrink-0 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center text-xl font-bold">2</div>
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">We Connect Your Channels</h3>
-                <p className="text-gray-600">Our team connects your WhatsApp, email and social accounts, loads your knowledge base and sets up your AI persona and rules.</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Pick Your Plan and Pay</h3>
+                <p className="text-gray-600">Choose Starter, Growth or Pro and pay by card on Stripe&apos;s secure page. Your plan starts the moment the payment goes through and renews monthly until you cancel.</p>
               </div>
             </div>
             <div className="flex items-start gap-6">
               <div className="flex-shrink-0 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center text-xl font-bold">3</div>
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Your Team and AI Go Live</h3>
-                <p className="text-gray-600">Start in review mode, approve the AI&apos;s replies while it learns, then let it handle the routine questions on its own.</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Connect Your Channels and Go Live</h3>
+                <p className="text-gray-600">Connect WhatsApp, email and social accounts with the step-by-step guide, add your price list and FAQs, then let the AI answer. Start in review mode and approve its replies while it learns.</p>
               </div>
             </div>
           </div>
@@ -632,21 +648,21 @@ export default function ChatBranchPage() {
             Ready to Bring Every Conversation Together?
           </h2>
           <p className="text-xl text-purple-100 mb-8">
-            Talk to us about your channels and we&apos;ll show you ChatBranch working for your business.
+            Sign up, pick a plan and connect your first channel today. Questions? Ask the chat at the bottom of this page or WhatsApp us.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href={WHATSAPP_URL}
+              href={SIGNUP_URL}
               className="bg-white text-purple-700 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-purple-50 transition"
             >
-              WhatsApp Us Now
+              Start Now
             </a>
-            <Link
-              href="/contact"
+            <a
+              href={WHATSAPP_URL}
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-purple-700 transition"
             >
-              Book Free Demo
-            </Link>
+              WhatsApp Us
+            </a>
           </div>
           <p className="mt-6 text-purple-200 text-sm">
             📞 +60 11-3319 9692 • phytolinkventure@gmail.com
